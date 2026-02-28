@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bebe 🌙</title>
+
+<style>
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #ffd1dc, #ffe9a7);
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    margin-top: 30px;
+}
+
+img {
+    width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.3);
+}
+
+#typing {
+    font-size: 26px;
+    margin-top: 15px;
+}
+
+button {
+    font-size: 22px;
+    padding: 12px 26px;
+    margin: 15px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #4CAF50;
+    color: white;
+}
+
+#no {
+    background: #ff4d4d;
+    color: white;
+    position: absolute;
+}
+
+#result {
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+.heart {
+    position: absolute;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* milk mocha style animals */
+.animal {
+    position: fixed;
+    bottom: 10px;
+    font-size: 55px;
+    animation: walk 18s linear infinite;
+}
+
+@keyframes walk {
+    from { left: -100px; }
+    to { left: 110%; }
+}
+
+#animal2 {
+    animation-delay: 6s;
+}
+
+#animal3 {
+    animation-delay: 12s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Assalamualaikum Bebe 🌙</h1>
+
+<img src="data:image/jpeg;base64,PUT_YOUR_BASE64_HERE">
+
+<div id="typing"></div>
+
+<p>
+Will you be my Halal Valentine?
+</p>
+
+<button id="yes" onclick="yesClicked()">Yes of course 🥺</button>
+<button id="no" onmouseover="moveNo()">No 😤</button>
+
+<div id="result"></div>
+
+</div>
+
+<div class="animal">🐻</div>
+<div class="animal" id="animal2">🐱</div>
+<div class="animal" id="animal3">🐰</div>
+
+<script>
+
+let text =
+"Nur Syafiqah Husna... my bebe, my baby, my favorite person 🤍";
+
+let i = 0;
+
+function typing() {
+
+    if (i < text.length) {
+
+        document.getElementById("typing").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typing, 60);
+
+    }
+
+}
+
+typing();
+
+function yesClicked() {
+
+    document.getElementById("result").innerHTML =
+    "ALHAMDULILLAH 🤍🐻🐱🐰<br>I love you forever bebe 🌙";
+
+}
+
+function moveNo() {
+
+    let btn = document.getElementById("no");
+
+    btn.style.top =
+    Math.random() * window.innerHeight + "px";
+
+    btn.style.left =
+    Math.random() * window.innerWidth + "px";
+
+}
+
+function heart() {
+
+    let h = document.createElement("div");
+
+    h.className = "heart";
+
+    h.innerHTML = "🤍";
+
+    h.style.left = Math.random() * 100 + "vw";
+
+    h.style.fontSize =
+    (Math.random() * 20 + 20) + "px";
+
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 6000);
+
+}
+
+setInterval(heart, 300);
+
+</script>
+
+</body>
+</html>
